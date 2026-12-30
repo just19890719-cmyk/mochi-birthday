@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生日快樂</title>
+<meta name="description" content="麻糬為你準備了一份生日驚喜，請開啟聲音觀看。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="生日快樂">
+<meta property="og:description" content="麻糬為你準備了一份生日驚喜，請開啟聲音觀看。">
+<meta property="og:url" content="https://just19890719-cmyk.github.io/mochi-birthday/">
+<meta property="og:image" content="https://just19890719-cmyk.github.io/mochi-birthday/og.jpg">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;object-fit:contain;background:#000}
+#cover{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding-bottom:calc(5vh + env(safe-area-inset-bottom))}
+#cover[hidden]{display:none}
+#cover i{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#cover i:after{content:"";margin-left:6px;border-left:24px solid #000;border-top:15px solid transparent;border-bottom:15px solid transparent}
+#cover b{font-size:19px;font-weight:600;text-shadow:0 1px 8px #000}
+#cover small{font-size:15px;opacity:.85;text-shadow:0 1px 8px #000}
+#cover:focus-visible i{outline:3px solid #7fc4ff;outline-offset:4px}
+</style></head><body><main>
+<video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+<button id="cover" type="button"><i></i><b id="t">開始播放</b><small id="s">請開啟聲音</small></button>
+</main><script>
+const v=document.getElementById('v'),c=document.getElementById('cover'),t=document.getElementById('t'),s=document.getElementById('s');
+c.onclick=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{c.hidden=false;s.textContent='無法播放，請改用瀏覽器開啟'})};
+v.onplay=()=>{c.hidden=true;v.controls=true};
+v.onended=()=>{t.textContent='再看一次';s.textContent='';v.controls=false;c.hidden=false};
+v.onerror=()=>{c.hidden=false;t.textContent='影片載入失敗';s.textContent='請檢查網路後重新整理'};
+</script></body></html>
